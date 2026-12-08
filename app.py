@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from flask import Flask, jsonify, request, send_file
@@ -38,4 +39,10 @@ def get_jobs():
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=8000, debug=True)
+    port = int(os.environ.get("PORT", 8000))
+    on_render = "PORT" in os.environ
+    app.run(
+        host="0.0.0.0" if on_render else "127.0.0.1",
+        port=port,
+        debug=not on_render,
+    )
